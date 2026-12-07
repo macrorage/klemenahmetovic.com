@@ -23,6 +23,7 @@ Then open http://localhost:8765.
 | `site.css` | All styles |
 | `flip.js` | Sets which way the page turns between pages |
 | `clock.js` | The Ljubljana clock in the footer |
+| `mini.js` | The little drawing of Klemen on the home page. He climbs down from the name, walks to "Book a call" and holds up a sign, once per visit. The sign text is `SIGN_TEXT` at the top of the file |
 | `og.png` | Share image, 1200×630 |
 | `robots.txt`, `sitemap.xml` | For search engines. Update the sitemap when a page is added |
 | `404.html`, `lander/` | Not found page, and a redirect for an old GoDaddy URL |

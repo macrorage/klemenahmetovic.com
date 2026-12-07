@@ -61,7 +61,7 @@ main:focus { outline: none; }
 
 /* The "sheet" is the part of the page that flips. Its padding gives the
    paper some margin while it turns. */
-.sheet { display: block; padding: var(--sheet-pad); margin: 0 calc(var(--sheet-pad) * -1); }
+.sheet { display: block; position: relative; padding: var(--sheet-pad); margin: 0 calc(var(--sheet-pad) * -1); }
 
 /* ---------- Sections: label on the left, content on the right ---------- */
 section { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
@@ -147,6 +147,29 @@ html:active-view-transition-type(back)::view-transition-new(sheet) { animation-n
 @keyframes flip-in       { from { transform: rotateY(90deg); }   to { transform: rotateY(0); } }
 @keyframes flip-out-back { from { transform: rotateY(0); }       to { transform: rotateY(90deg); } }
 @keyframes flip-in-back  { from { transform: rotateY(-90deg); }  to { transform: rotateY(0); } }
+
+/* ---------- Mini me (home page): drawn and moved by mini.js ---------- */
+.mini { position: absolute; left: 0; top: 0; z-index: 1; color: var(--ink); pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.mini.on { opacity: 1; }
+.mini svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.mini-fig { will-change: transform; }
+.mini .o { fill: var(--bg); stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.mini .l { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.mini .f { fill: currentColor; }
+.mini .b { fill: var(--bg); }
+.mini .t-out { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.mini .t-in { fill: none; stroke: var(--bg); stroke-linejoin: round; stroke-linecap: round; }
+.mini text { font: 600 10px "Inter", system-ui, sans-serif; letter-spacing: 0; fill: currentColor; stroke: none; }
+/* Hair, pupils, mouth, shoes and belt are dark in both themes, eye whites light. */
+.mini { --mk: var(--ink); --mw: var(--bg); }
+.mini .k { fill: var(--mk); stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.mini .w { fill: var(--mw); stroke: currentColor; }
+.mini .p { fill: var(--mk); }
+.mini .hl { fill: var(--mw); }
+.mini .lace { fill: none; stroke: var(--mw); stroke-linecap: round; }
+.mini .stub { fill: var(--muted); }
+@media (prefers-color-scheme: dark) { .mini { --mk: var(--bg); --mw: var(--ink); } }
+.mini .mini-hit { pointer-events: auto; cursor: pointer; }
 
 /* ---------- Reduced motion: no fade in, no page flip, no nudges. Content appears at once. ---------- */
 @media (prefers-reduced-motion: reduce) {
