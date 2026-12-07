@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Klemen Ahmetovic</title>
-  <meta name="description" content="Side projects by Klemen Ahmetovic: apps, web tools and a few things just for fun.">
+  <meta name="description" content="Products Klemen Ahmetovic has shipped at work, and side projects he builds in the evenings.">
   <link rel="canonical" href="https://klemenahmetovic.com/projects/">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://klemenahmetovic.com/projects/">
   <meta property="og:title" content="Projects · Klemen Ahmetovic">
-  <meta property="og:description" content="Side projects by Klemen Ahmetovic: apps, web tools and a few things just for fun.">
+  <meta property="og:description" content="Products Klemen Ahmetovic has shipped at work, and side projects he builds in the evenings.">
   <meta property="og:image" content="https://klemenahmetovic.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,22 +35,23 @@
     <main class="sheet" id="main" tabindex="-1">
 
     <!--
-      Every project row has two fields:
-        data-status  Live, Beta or In progress. Shown after the platform, e.g. "iOS · Live".
-        data-url     The project's link. When set, wrap the name in <a href="URL"> … </a>
-                     so it reads <a href="URL"><span class="n">Name</span></a>. Leave it empty for no link.
+      Side project rows have two fields:
+        data-status  Live, Beta or In progress. Live and Beta show after the platform,
+                     e.g. "iOS · Live". In progress shows nothing, to keep the list quiet.
+        data-url     The project's link. When set, wrap the name in a link:
+                     <a href="URL" target="_blank" rel="noopener"><span class="n">Name</span></a>
       TODO(PROJECTS): Klemen to confirm which apps are live and send their URLs.
-      Until then every project shows "In progress" with no link.
     -->
 
-    <section style="--i:1" aria-labelledby="h-intro">
-      <h2 id="h-intro">Projects</h2>
-      <div class="text">
-        <p>Things I build in the evenings, mostly to learn and sometimes just for fun.</p>
-      </div>
+    <section style="--i:1" aria-labelledby="h-shipped">
+      <h2 id="h-shipped">Shipped</h2>
+      <ul class="list">
+        <li><a href="https://www.allica.bank/business-overdraft" target="_blank" rel="noopener"><span class="n">Business overdraft</span><span class="sep">,</span> <span class="d">Allica Bank<span class="arrow up" aria-hidden="true">↗</span></span></a></li>
+        <li><a href="https://www.weareuncapped.com/eu/funding/line-of-credit" target="_blank" rel="noopener"><span class="n">Line of credit</span><span class="sep">,</span> <span class="d">Uncapped<span class="arrow up" aria-hidden="true">↗</span></span></a></li>
+      </ul>
     </section>
 
-    <!-- TODO(SELECTED): show this group once Klemen picks two or three projects, each with one line on what it does and what he learned from it.
+    <!-- TODO(SELECTED): show this group once Klemen picks two or three side projects, each with one line on what it does and what he learned from it.
     <section aria-labelledby="h-selected">
       <h2 id="h-selected">Selected</h2>
       <ul class="list jobs">
@@ -62,27 +63,26 @@
     </section>
     -->
 
-    <section style="--i:2" aria-labelledby="h-apps">
-      <h2 id="h-apps">Apps</h2>
-      <ul class="list stack">
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Notes</span><span class="sep">,</span> <span class="d">a private, on-device voice journal</span></p><span class="m">iOS · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Vintage</span><span class="sep">,</span> <span class="d">classic film cameras, emulated in real time</span></p><span class="m">iOS · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">VHS 3000</span><span class="sep">,</span> <span class="d">a camcorder that records like it’s 1985</span></p><span class="m">iOS · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">OK World</span><span class="sep">,</span> <span class="d">your travels, on a globe</span></p><span class="m">iOS · Android · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Browse</span><span class="sep">,</span> <span class="d">a browser that forgets by default</span></p><span class="m">iOS · Mac · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">Cvenk</span><span class="sep">,</span> <span class="d">a personal finance companion</span></p><span class="m">iOS · In progress</span></li>
-      </ul>
+    <section style="--i:2" aria-labelledby="h-side">
+      <h2 id="h-side">Side projects</h2>
+      <div>
+        <div class="text">
+          <p>Things I build in the evenings, mostly to learn and sometimes just for fun.</p>
+        </div>
+        <ul class="list" style="margin-top: 10px">
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Notes</span><span class="sep">,</span> <span class="d">a private, on-device voice journal</span></p><span class="m">iOS</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Vintage</span><span class="sep">,</span> <span class="d">classic film cameras, emulated in real time</span></p><span class="m">iOS</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">VHS 3000</span><span class="sep">,</span> <span class="d">a camcorder that records like it’s 1985</span></p><span class="m">iOS</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">OK World</span><span class="sep">,</span> <span class="d">your travels, on a globe</span></p><span class="m">iOS · Android</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">OK Browse</span><span class="sep">,</span> <span class="d">a browser that forgets by default</span></p><span class="m">iOS · Mac</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">Cvenk</span><span class="sep">,</span> <span class="d">a personal finance companion</span></p><span class="m">iOS</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">Spletko</span><span class="sep">,</span> <span class="d">websites for local businesses that have none</span></p><span class="m">Web</span></li>
+          <li class="row" data-status="In progress" data-url=""><p><span class="n">DomkoAI</span><span class="sep">,</span> <span class="d">home design with AI</span></p><span class="m">Web</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section style="--i:3" aria-labelledby="h-web">
-      <h2 id="h-web">Web</h2>
-      <ul class="list stack">
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">Spletko</span><span class="sep">,</span> <span class="d">websites for local businesses that have none</span></p><span class="m">Web · In progress</span></li>
-        <li class="row" data-status="In progress" data-url=""><p><span class="n">DomkoAI</span><span class="sep">,</span> <span class="d">home design with AI</span></p><span class="m">Web · In progress</span></li>
-      </ul>
-    </section>
-
-    <section style="--i:4" aria-labelledby="h-more">
+    <section style="--i:3" aria-labelledby="h-more">
       <h2 id="h-more">More</h2>
       <ul class="list">
         <li><a href="/consulting/"><span class="n">Consulting</span><span class="sep">,</span> <span class="d">how I work<span class="arrow" aria-hidden="true">→</span></span></a></li>

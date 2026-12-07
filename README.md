@@ -38,19 +38,24 @@ Search the code for `TODO` to find each of these.
 
 | What | Where | How |
 |---|---|---|
-| Booking link | Links marked `data-booking` (home, consulting, note template) | Replace their `mailto:` href with the Cal.com or Calendly link |
 | CV PDF | Links marked `data-cv` | Export a CV without the phone number and save it as `cv.pdf` in the root. `.gitignore` ignores PDFs on purpose, so add it with `git add -f cv.pdf` after checking it. Point the `data-cv` links at `/cv.pdf`, and on the home page change "CV, on request" to "CV, PDF" |
-| Project status and links | `projects/index.html` | See below |
-| Selected projects | `projects/index.html`, `TODO(SELECTED)` | Two or three projects, each with one line on what it does and what you learned. Then uncomment the section |
+| Side project status and links | `projects/index.html` | See below |
+| Selected side projects | `projects/index.html`, `TODO(SELECTED)` | Two or three side projects, each with one line on what it does and what you learned. Then uncomment the section |
 | Testimonials | `consulting/index.html`, `TODO(TESTIMONIALS)` | One or two real quotes with name and role. Then uncomment the section |
 | Notes | `_drafts/` | See "Adding a note" |
 
-## Projects: status and links
+## Booking link
 
-Each project row in `projects/index.html` has `data-status` and `data-url`.
+"Book a call" links are marked `data-booking` and go to https://calendly.com/klemena. To change it, update every link with that attribute (home, consulting, the note template and the drafts).
 
-1. Set `data-status` to `Live`, `Beta` or `In progress`, and change the visible text to match, for example `iOS · Live`.
-2. If the project has a link, set `data-url` and wrap the name in a link: `<a href="URL"><span class="n">OK Notes</span></a>`. With no link, leave the name as plain text.
+## Projects
+
+The Projects page leads with products shipped at work (Shipped), then side projects in one list.
+
+Each side project row has `data-status` and `data-url`.
+
+1. Set `data-status` to `Live`, `Beta` or `In progress`. For Live and Beta, add it to the visible platform text, for example `iOS · Live`. In progress shows nothing.
+2. If the project has a link, set `data-url` and wrap the name in a link: `<a href="URL" target="_blank" rel="noopener"><span class="n">OK Notes</span></a>`. With no link, leave the name as plain text.
 
 ## Adding a note
 

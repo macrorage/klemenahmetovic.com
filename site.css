@@ -81,11 +81,6 @@ section > h2 a:hover { color: var(--ink); }
 .jobs { gap: 14px; }
 .links { display: flex; flex-wrap: wrap; column-gap: 20px; }
 
-/* Project rows: name and description, then platform and status underneath. */
-.stack { gap: 8px; }
-.stack .row { display: block; }
-.stack .m { display: block; text-align: left; }
-
 /* └ tree lines under an entry. Long lines wrap under the text, not the └. */
 .tree li { display: grid; grid-template-columns: 18px minmax(0, 1fr); color: var(--muted); }
 .tree li::before { content: "└"; color: var(--faint); }
@@ -175,6 +170,5 @@ html:active-view-transition-type(back)::view-transition-new(sheet) { animation-n
   .sep { display: none; }
   .d { display: block; }
   .tree { margin-top: 2px; }
-  .stack { gap: 12px; }
   .prose { line-height: 27px; }
 }
