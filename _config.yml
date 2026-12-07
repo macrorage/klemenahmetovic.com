@@ -1,0 +1,8 @@
+# GitHub Pages runs its default Jekyll step on this repo. Every page is plain
+# HTML with no front matter, so Jekyll copies it to the live site unchanged.
+#
+# The step is here for one reason: it keeps private files off the live site.
+# Anything whose name starts with an underscore is skipped automatically
+# (_drafts/, notes/_template.html, this file), and the files below too.
+exclude:
+  - README.md

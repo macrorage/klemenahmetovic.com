@@ -1,12 +1,12 @@
+/* Muted text is checked against WCAG AA (4.5:1): 4.74:1 in light, 5.84:1 in dark. */
 :root {
   --bg: #FDFDFC;
   --ink: #111110;
   --muted: #73726D;
   --faint: #C9C8C2;
   --rule: #E6E5E1;
-  --panel: #F6F5F1;
-  --panel-2: #ECEAE4;
   --row: 26px;
+  --label: 132px;
   --sheet-pad: 24px;
 }
 @media (prefers-color-scheme: dark) {
@@ -16,8 +16,6 @@
     --muted: #8F8E89;
     --faint: #4A4946;
     --rule: #262624;
-    --panel: #171716;
-    --panel-2: #22211F;
   }
 }
 
@@ -28,23 +26,21 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 450;
   line-height: var(--row);
   letter-spacing: -0.006em;
   font-feature-settings: "cv11" 1;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, p, ul { margin: 0; padding: 0; font: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
-button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
-kbd { font: inherit; }
 ::selection { background: var(--ink); color: var(--bg); }
 :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
 main:focus { outline: none; }
 
-.page { max-width: 550px; margin: 0 auto; padding: 72px 24px 64px; }
+.page { max-width: 600px; margin: 0 auto; padding: 72px 24px 64px; }
 
 /* ---------- Header + navigation (same on every page) ---------- */
 .head {
@@ -67,83 +63,71 @@ main:focus { outline: none; }
    paper some margin while it turns. */
 .sheet { display: block; padding: var(--sheet-pad); margin: 0 calc(var(--sheet-pad) * -1); }
 
-section { display: grid; grid-template-columns: 96px minmax(0, 1fr); }
-section + section { margin-top: 26px; }
-h2 { color: var(--muted); }
+/* ---------- Sections: label on the left, content on the right ---------- */
+section { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
+section + section { margin-top: 28px; }
+section > h2 { color: var(--muted); padding-right: 14px; }
+section > h2 a:hover { color: var(--ink); }
 
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
 .m { color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .d, .sep { color: var(--muted); }
-.lede { max-width: 44ch; }
+
+.text > * + * { margin-top: 8px; }
+.text + .list, .text + .links { margin-top: 10px; }
 
 .list { display: flex; flex-direction: column; }
-.jobs { gap: 6px; }
-.notes li { color: var(--muted); }
-.notes li::before { content: "└"; color: var(--faint); margin-right: 7px; }
-.tag { color: var(--ink); margin-right: 5px; }
+.list.loose { gap: 8px; }
+.jobs { gap: 14px; }
+.links { display: flex; flex-wrap: wrap; column-gap: 20px; }
+
+/* Project rows: name and description, then platform and status underneath. */
+.stack { gap: 8px; }
+.stack .row { display: block; }
+.stack .m { display: block; text-align: left; }
+
+/* └ tree lines under an entry. Long lines wrap under the text, not the └. */
+.tree li { display: grid; grid-template-columns: 18px minmax(0, 1fr); color: var(--muted); }
+.tree li::before { content: "└"; color: var(--faint); }
 
 /* Links look like links: a quiet underline that darkens on hover, plus an arrow. */
-.list a .n {
+.sheet a .n {
   text-decoration: underline; text-decoration-color: var(--faint);
   text-decoration-thickness: 1px; text-underline-offset: 3px;
   transition: text-decoration-color .2s ease;
 }
-.list a:hover .n { text-decoration-color: currentColor; }
+.sheet a:hover .n { text-decoration-color: currentColor; }
 .arrow { color: var(--muted); margin-left: 5px; display: inline-block; transition: transform .2s ease, color .2s ease; }
-.list a:hover .arrow { color: var(--ink); transform: translateX(2px); }
-.list a:hover .arrow.up { transform: translate(2px, -2px); }
-.list a:hover .arrow.left { transform: translateX(-2px); }
+.sheet a:hover .arrow { color: var(--ink); transform: translateX(2px); }
+.sheet a:hover .arrow.up { transform: translate(2px, -2px); }
+.sheet a:hover .arrow.left { transform: translateX(-2px); }
+
+.empty { color: var(--muted); }
+
+/* ---------- A single note ---------- */
+.note-title { color: var(--ink); }
+.note-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.prose { font-size: 16px; line-height: 28px; margin-top: 20px; }
+.prose > * + * { margin-top: 14px; }
+.prose h3 { margin-top: 26px; font-weight: 550; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose blockquote { margin: 0; padding-left: 14px; border-left: 1px solid var(--rule); color: var(--muted); }
+.note-end { margin-top: 28px; }
 
 .foot { margin-top: 40px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* ---------- First-run card (home only, once per visit) ---------- */
-.fr { display: grid; grid-template-rows: 1fr; margin: 0 0 32px; transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1), opacity .25s ease, margin .4s cubic-bezier(.2,.7,.2,1); }
-.fr > div { overflow: hidden; min-height: 0; padding: 2px; margin: -2px; }
-.fr.closed { grid-template-rows: 0fr; opacity: 0; margin: 0; }
-.fr[hidden] { display: none; }
-.card {
-  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
-  padding: 12px 6px 6px;
-  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 12px 32px -18px rgba(0,0,0,.18);
-}
-.card-head { display: flex; justify-content: space-between; gap: 16px; padding: 0 12px 6px; }
-.card-head .m { white-space: nowrap; }
-.opt {
-  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center;
-  width: 100%; min-height: 40px; padding: 7px 12px; border-radius: 8px;
-  transition: background .15s ease;
-}
-.opt:hover, .opt:focus-visible { background: var(--panel-2); outline-offset: -1px; }
-.k {
-  display: inline-block; width: 18px; height: 18px; line-height: 16px; text-align: center;
-  font-size: 11px; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px;
-  background: var(--bg); font-variant-numeric: tabular-nums;
-}
-.opt .d { margin-left: 8px; }
-.go { color: var(--muted); transition: transform .2s ease, color .2s ease; }
-.opt:hover .go { color: var(--ink); transform: translateX(2px); }
-.opt.down:hover .go { transform: translateY(2px); }
-.card-foot { display: flex; justify-content: flex-end; padding: 2px 12px 4px; }
-.skip { color: var(--muted); }
-.skip:hover { color: var(--ink); }
-.skip kbd { font-size: 11px; border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; margin-left: 6px; background: var(--bg); }
-@media (hover: none) {
-  .k, .skip kbd { display: none; }
-  .opt { grid-template-columns: minmax(0, 1fr) auto; }
-}
 
 /* ---------- Entrance on first load (skipped when arriving by page flip) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.vt) .head, html:not(.vt) section { animation: in .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
-  html:not(.vt) .fr:not(.closed) .card { animation: card .7s cubic-bezier(.2,.7,.2,1) .15s both; }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @keyframes card { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
 }
-@media (prefers-reduced-motion: reduce) { .fr { transition: none; } }
 
 /* ---------- Page flip between pages (browsers without support just navigate) ---------- */
 @view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 .head { view-transition-name: head; }
 .sheet { view-transition-name: sheet; }
@@ -169,26 +153,28 @@ html:active-view-transition-type(back)::view-transition-new(sheet) { animation-n
 @keyframes flip-out-back { from { transform: rotateY(0); }       to { transform: rotateY(90deg); } }
 @keyframes flip-in-back  { from { transform: rotateY(-90deg); }  to { transform: rotateY(0); } }
 
+/* ---------- Reduced motion: no fade in, no page flip, no nudges. Content appears at once. ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 560px) {
-  body { font-size: 15px; --row: 24px; }
+  body { --row: 24px; }
   :root { --sheet-pad: 20px; }
   .page { padding: 40px 20px 56px; }
-  .head { margin-bottom: 20px; }
+  .head { margin-bottom: 20px; flex-wrap: wrap; row-gap: 2px; }
   .nav { gap: 14px; }
-  .fr { margin: 0 0 28px; }
   section { display: block; }
   section + section { margin-top: 32px; }
-  h2 { margin-bottom: 8px; }
+  section > h2 { margin-bottom: 8px; }
   .list { gap: 10px; }
-  .jobs { gap: 16px; }
+  .list.loose { gap: 12px; }
+  .jobs { gap: 18px; }
   .sep { display: none; }
   .d { display: block; }
-  .opt .d { margin-left: 0; }
-  .opt { min-height: 52px; }
-  .card-head .ob { display: none; }
-  .notes { margin-top: 2px; }
-}
-@media (max-width: 370px) {
-  .head { flex-wrap: wrap; }
+  .tree { margin-top: 2px; }
+  .stack { gap: 12px; }
+  .prose { line-height: 27px; }
 }
