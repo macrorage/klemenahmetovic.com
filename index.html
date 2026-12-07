@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klemen Ahmetovic · Product Leader, SME Lending &amp; Credit Decisioning</title>
+  <meta name="description" content="Klemen Ahmetovic is a London-based product leader specialising in SME lending, working capital and automated credit decisioning.">
+  <link rel="canonical" href="https://klemenahmetovic.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10110E" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://klemenahmetovic.com/">
+  <meta property="og:title" content="Klemen Ahmetovic · Product Leader, SME Lending">
+  <meta property="og:description" content="Lending products that decide in hours, not weeks. Product leadership in SME lending, working capital and credit decisioning.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Klemen Ahmetovic",
+    "url": "https://klemenahmetovic.com/",
+    "jobTitle": "Product Lead, Working Capital",
+    "worksFor": { "@type": "Organization", "name": "Allica Bank" },
+    "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Ljubljana" },
+    "knowsAbout": ["SME lending", "Working capital", "Credit decisioning", "Open banking", "Product management"],
+    "sameAs": ["https://www.linkedin.com/in/klemenahmetovic"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --ink: #16150F;
+      --ink-2: #3A3830;
+      --muted: #6B675D;
+      --line: #DDD8CC;
+      --accent: #1D5C43;
+      --accent-soft: #E2ECE5;
+      --on-accent: #F5F3EE;
+      --card-bg: #1D5C43;
+      --card-ink: #F5F3EE;
+
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --max: 1120px;
+      --gutter: clamp(16px, 4vw, 40px);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10110E;
+        --surface: #181915;
+        --ink: #EEEBE3;
+        --ink-2: #CFCBC1;
+        --muted: #9C988D;
+        --line: #2B2C26;
+        --accent: #86C9A5;
+        --accent-soft: #19281F;
+        --on-accent: #0E1812;
+        --card-bg: #17392A;
+        --card-ink: #EEEBE3;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    h1, h2, h3 { margin: 0; font-weight: 400; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    .skip {
+      position: absolute; left: 12px; top: -48px; z-index: 100;
+      background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 8px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(140%) blur(12px);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { font-family: var(--serif); font-size: 24px; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .nav-links a { text-decoration: none; color: var(--muted); transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .btn { color: var(--on-accent); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 20px; border-radius: 999px;
+      font: 500 15px/1 var(--sans); text-decoration: none; white-space: nowrap;
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); border-color: transparent; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .nav .btn { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(56px, 10vw, 128px) 0 clamp(48px, 7vw, 88px); }
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--muted);
+      padding: 6px 14px 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex: none; }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(46px, 8.4vw, 104px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 28px 0 0;
+      max-width: 13ch;
+      text-wrap: balance;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-foot {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px 48px;
+      margin-top: clamp(32px, 5vw, 56px);
+    }
+    .lede { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.55; color: var(--ink-2); max-width: 58ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Metrics ---------- */
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .metric { padding: 28px 24px 32px 0; }
+    .metric + .metric { padding-left: 24px; border-left: 1px solid var(--line); }
+    .num { font-family: var(--serif); font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+    .metric .label { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+    .metric .src { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(64px, 9vw, 120px) 0 0; scroll-margin-top: 64px; }
+    .split { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 5vw, 72px); }
+    .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .split > header h2 {
+      font-family: var(--serif); font-size: clamp(36px, 4.2vw, 52px); line-height: 1.02; letter-spacing: -0.02em;
+      margin-top: 14px; text-wrap: balance;
+    }
+    .split > header p { margin-top: 18px; color: var(--muted); max-width: 34ch; }
+    .split > header { align-self: start; position: sticky; top: 96px; }
+
+    /* Services */
+    .services { border-top: 1px solid var(--line); }
+    .service { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 16px; padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
+    .service .n { font-family: var(--serif); font-size: 22px; color: var(--accent); line-height: 1.3; }
+    .service h3 { font-family: var(--sans); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+    .service p { grid-column: 2; color: var(--ink-2); }
+    .engage { margin-top: 24px; font-size: 15px; color: var(--muted); }
+    .engage strong { color: var(--ink); font-weight: 500; }
+
+    /* Experience */
+    .jobs { border-top: 1px solid var(--line); }
+    .job { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 6px 24px; padding: 32px 0 34px; border-bottom: 1px solid var(--line); }
+    .job .when { font-size: 14px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .job h3 { font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: -0.01em; }
+    .job .ctx { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .job .role { font-weight: 600; margin-top: 12px; }
+    .job ul { margin-top: 12px; display: grid; gap: 8px; }
+    .job li { position: relative; padding-left: 20px; color: var(--ink-2); }
+    .job li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 1px; background: var(--accent); }
+
+    /* Background */
+    .skills { border-top: 1px solid var(--line); }
+    .skill { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .skill dt { font-weight: 600; }
+    .skill dd { margin: 0; color: var(--ink-2); }
+    .edu { margin-top: 40px; padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .edu .eyebrow { display: block; margin-bottom: 8px; }
+    .edu h3 { font-family: var(--serif); font-size: 28px; line-height: 1.15; }
+    .edu p { color: var(--muted); margin-top: 4px; }
+
+    /* Contact */
+    .contact { padding-bottom: clamp(64px, 9vw, 120px); }
+    .contact-card {
+      background: var(--card-bg); color: var(--card-ink);
+      border-radius: calc(var(--radius) + 6px);
+      padding: clamp(32px, 6vw, 72px);
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px 48px; align-items: end;
+    }
+    .contact-card h2 { font-family: var(--serif); font-size: clamp(42px, 6vw, 76px); line-height: 0.98; letter-spacing: -0.025em; }
+    .contact-card h2 em { font-style: italic; }
+    .contact-card p { margin-top: 18px; opacity: 0.85; max-width: 42ch; }
+    .contact-links { display: grid; gap: 4px; }
+    .contact-links a {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--card-ink) 28%, transparent);
+      text-decoration: none; font-weight: 500; min-width: 0;
+    }
+    .contact-links a span:first-child { overflow-wrap: anywhere; }
+    .contact-links a:hover .arrow { transform: translate(3px, -3px); }
+    .arrow { transition: transform .2s; flex: none; }
+
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    /* Entrance */
+    @media (prefers-reduced-motion: no-preference) {
+      .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+      .rise.d1 { animation-delay: .06s; } .rise.d2 { animation-delay: .14s; } .rise.d3 { animation-delay: .22s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .split > header { position: static; }
+      .split > header p { max-width: 56ch; }
+      .hero-foot { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric:nth-child(3) { padding-left: 0; border-left: 0; }
+      .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .contact-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .nav-links a:not(.btn) { display: none; }
+      .metric { padding: 22px 14px 24px 0; }
+      .metric + .metric { padding-left: 14px; }
+      .metric:nth-child(3) { padding-left: 0; }
+      .job { grid-template-columns: 1fr; }
+      .job .when { padding-top: 0; }
+      .skill { grid-template-columns: 1fr; }
+      .service { grid-template-columns: 40px minmax(0, 1fr); }
+      .cta .btn { flex: 1 1 auto; }
+    }
+
+    /* ---------- Print: the page doubles as a clean CV ---------- */
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --muted: #555; --line: #ccc; --accent: #1D5C43; --on-accent: #fff; --card-bg: #fff; --card-ink: #000; }
+      body { font-size: 11pt; }
+      .nav, .cta, .status, .contact, .skip, #work { display: none !important; }
+      .hero { padding: 0 0 16pt; }
+      .hero h1 { font-size: 34pt; max-width: none; }
+      section { padding-top: 20pt; }
+      .split { grid-template-columns: 1fr; gap: 8pt; }
+      .split > header { position: static; }
+      .job, .skill, .service { break-inside: avoid; }
+      .rise { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="#top">Klemen Ahmetovic</a>
+      <div class="nav-links">
+        <a href="#work">How I help</a>
+        <a href="#experience">Experience</a>
+        <a href="#background">Background</a>
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="wrap" id="top">
+      <header class="hero">
+        <p class="status rise"><span class="dot" aria-hidden="true"></span> Product Lead, Working Capital at Allica Bank</p>
+        <h1 class="rise d1">Lending products that decide in <em>hours</em>, not weeks.</h1>
+        <div class="hero-foot rise d2">
+          <p class="lede">I’m Klemen, a London-based product leader specialising in SME lending, working capital and automated credit decisioning. I take slow, manual credit processes and turn them into fast, data- and AI-driven journeys that convert better and scale commercially.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="mailto:klemenahmetovic@gmail.com">Get in touch</a>
+            <a class="btn" href="https://www.linkedin.com/in/klemenahmetovic" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="metrics rise d3" role="list" aria-label="Selected results">
+        <div class="metric" role="listitem">
+          <p class="num">&lt;48h</p>
+          <p class="label">Time-to-decision on a fully digital business overdraft journey</p>
+          <p class="src">Allica Bank</p>
+        </div>
+        <div class="metric" role="listitem">
+          <p class="num">2× QoQ</p>
+          <p class="label">Application volume growth through multi-channel go-to-market</p>
+          <p class="src">Allica Bank</p>
+        </div>
+        <div class="metric" role="listitem">
+          <p class="num">$200K+</p>
+          <p class="label">New revenue in six months from payment holiday and restructure products</p>
+          <p class="src">Uncapped</p>
+        </div>
+        <div class="metric" role="listitem">
+          <p class="num">−19%</p>
+          <p class="label">Onboarding bounce rate after an A/B-tested indicative offer</p>
+          <p class="src">Uncapped</p>
+        </div>
+      </div>
+
+      <section id="work" aria-labelledby="work-h">
+        <div class="split">
+          <header>
+            <span class="eyebrow">How I can help</span>
+            <h2 id="work-h">Where credit policy, data and product meet.</h2>
+            <p>I work with fintechs, lenders and banks on the hard middle of lending: the part between a credit idea and a product customers actually finish applying for.</p>
+          </header>
+          <div>
+            <div class="services">
+              <article class="service">
+                <span class="n">01</span>
+                <h3>Credit decisioning &amp; automation</h3>
+                <p>Turning credit policy into auto-decisioning: scorecard logic, PD lookups, referral rules and the data to feed them. Plus AI-assisted underwriting and credit-paper automation, so credit teams spend time on the cases that need judgement.</p>
+              </article>
+              <article class="service">
+                <span class="n">02</span>
+                <h3>Lending products, zero to one</h3>
+                <p>Overdrafts, lines of credit, working capital and restructuring products, from discovery and commercial design through regulated launch, P&amp;L ownership and scale.</p>
+              </article>
+              <article class="service">
+                <span class="n">03</span>
+                <h3>Digital onboarding &amp; growth</h3>
+                <p>Application journeys built on open banking and accounting integrations, instrumented end to end, and the go-to-market that fills them: aggregators, outbound and paid channels.</p>
+              </article>
+            </div>
+            <p class="engage"><strong>Ways to work together:</strong> advisory calls, product and credit-journey reviews, and short, focused projects.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <div class="split">
+          <header>
+            <span class="eyebrow">Experience</span>
+            <h2 id="exp-h">Five years building fintech products in London.</h2>
+            <p>From an alternative lender to a $1B+ SME bank, mostly close to credit, risk and the customer journey.</p>
+          </header>
+          <div class="jobs">
+            <article class="job">
+              <p class="when">2024 – Present</p>
+              <div>
+                <h3>Allica Bank</h3>
+                <p class="ctx">SME bank · London · valued at $1B+</p>
+                <p class="role">Product Lead, Working Capital</p>
+                <ul>
+                  <li>Own P&amp;L, strategy, roadmap and delivery for the Business Overdraft, reporting to the Deputy CEO.</li>
+                  <li>Designed the credit auto-decisioning strategy for lower-value applications: credit policy, scorecard logic and PD lookup.</li>
+                  <li>Shipped a fully digital application journey on open banking and accounting data, cutting time-to-decision to under 48 hours.</li>
+                  <li>Leading discovery and launch of an AI lending assistant that analyses applications and drafts the credit paper.</li>
+                  <li>Scaled the portfolio to low eight-figure total limits in year one; lead a cross-functional squad and line-manage a product owner.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">2023 – 2024</p>
+              <div>
+                <h3>Uniun Technologies</h3>
+                <p class="ctx">ERP-to-treasury connector · London</p>
+                <p class="role">Product Manager</p>
+                <ul>
+                  <li>Product for a connector integrating ERPs such as SAP and Microsoft Dynamics with treasury management systems.</li>
+                  <li>Led five engineers and a designer delivering for enterprise clients, including FTSE 100 companies.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">2021 – 2023</p>
+              <div>
+                <h3>Uncapped</h3>
+                <p class="ctx">Alternative lender · London</p>
+                <p class="role">Product Manager <span style="font-weight:400;color:var(--muted)">(from Product Operations)</span></p>
+                <ul>
+                  <li>Launched a Line of Credit with flexible drawdowns, lifting retention among repeat borrowers.</li>
+                  <li>Introduced payment holidays and loan restructuring, adding $200K+ revenue in the first six months.</li>
+                  <li>Automated risk checks through credit bureau APIs; shipped late-fee logic and repayment flows.</li>
+                  <li>Cut onboarding bounce by 19% and support tickets by 17% through data-led onboarding changes.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">2020 – 2021</p>
+              <div>
+                <h3>Gopuff</h3>
+                <p class="ctx">Rapid grocery delivery · London</p>
+                <p class="role">Launch &amp; Expansion Associate</p>
+                <ul>
+                  <li>Launched six London sites, reaching 1.5M more residents; post-launch growth work lifted weekly orders per site by 80%.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="background" aria-labelledby="bg-h">
+        <div class="split">
+          <header>
+            <span class="eyebrow">Background</span>
+            <h2 id="bg-h">What I bring to the table.</h2>
+          </header>
+          <div>
+            <dl class="skills">
+              <div class="skill"><dt>AI &amp; automation</dt><dd>Automated credit decisioning, AI-assisted underwriting, credit-paper automation, data-driven onboarding design</dd></div>
+              <div class="skill"><dt>SME banking &amp; lending</dt><dd>Business overdrafts, working capital, payments, credit policy, open banking and accounting integrations</dd></div>
+              <div class="skill"><dt>Product</dt><dd>P&amp;L ownership, vision and roadmap, 0→1 delivery, go-to-market, regulated financial services</dd></div>
+              <div class="skill"><dt>Data &amp; tooling</dt><dd>SQL, Looker, Metabase, Amplitude, A/B testing, HubSpot</dd></div>
+              <div class="skill"><dt>Leadership</dt><dd>Cross-functional squads, line management and coaching, close partnership with Risk, Credit, Legal and Ops</dd></div>
+            </dl>
+            <div class="edu">
+              <span class="eyebrow">Education</span>
+              <h3>MSc International Business, University of Ljubljana</h3>
+              <p>Beta Gamma Sigma honour society (top 10% of cohort)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-h">
+        <div class="contact-card">
+          <div>
+            <h2 id="contact-h">Let’s talk <em>lending</em>.</h2>
+            <p>Launching a credit product, automating decisions, or fixing a leaky application funnel? I’m always happy to compare notes.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:klemenahmetovic@gmail.com"><span>klemenahmetovic@gmail.com</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/klemenahmetovic" target="_blank" rel="noopener"><span>LinkedIn</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Klemen Ahmetovic · London</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
