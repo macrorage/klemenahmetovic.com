@@ -4,200 +4,141 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klemen Ahmetovic</title>
-  <meta name="description" content="Product person in London, mostly in fintech.">
+  <meta name="description" content="Product leader, mostly in fintech so far. I like turning slow, complicated things into fast, simple ones.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://klemenahmetovic.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://klemenahmetovic.com/">
   <meta property="og:title" content="Klemen Ahmetovic">
-  <meta property="og:description" content="Product person in London, mostly in fintech.">
+  <meta property="og:description" content="Product leader, mostly in fintech so far.">
   <meta name="twitter:card" content="summary">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
-
+  <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Klemen Ahmetovic","url":"https://klemenahmetovic.com/","jobTitle":"Product Lead","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/klemenahmetovic"]}
   </script>
-
-  <style>
-    :root {
-      --bg: #FDFDFC;
-      --ink: #111110;
-      --muted: #73726D;
-      --faint: #B4B3AE;
-      --rule: #E6E5E1;
-      --row: 26px;
-      --label: 96px;
-      --ver: 44px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0F0F0E;
-        --ink: #ECECEA;
-        --muted: #8F8E89;
-        --faint: #4A4946;
-        --rule: #262624;
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 14px;
-      font-weight: 450;
-      line-height: var(--row);
-      letter-spacing: -0.006em;
-      font-feature-settings: "cv11" 1;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, p, ul, ol { margin: 0; padding: 0; font: inherit; }
-    ul, ol { list-style: none; }
-    a { color: inherit; text-decoration: none; }
-    ::selection { background: var(--ink); color: var(--bg); }
-    :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
-
-    .page { max-width: 550px; margin: 0 auto; padding: 80px 24px 96px; }
-
-    .head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding-bottom: 8px; margin-bottom: 36px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .clock, .m, .v { font-variant-numeric: tabular-nums; }
-    .clock { color: var(--muted); }
-
-    section { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
-    section + section { margin-top: 26px; }
-    h2 { color: var(--muted); }
-
-    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
-    .m { color: var(--muted); text-align: right; white-space: nowrap; }
-    .d, .sep { color: var(--muted); }
-    .about { max-width: 44ch; }
-
-    /* Changelog */
-    .rel { display: grid; grid-template-columns: var(--ver) minmax(0, 1fr); }
-    .rel + .rel { margin-top: 6px; }
-    .v { color: var(--muted); }
-    .rel.next .v, .rel.next .n { color: var(--muted); }
-    .rel.now .v { color: var(--ink); }
-    .notes li { color: var(--muted); }
-    .notes li::before { content: "└"; color: var(--faint); margin-right: 7px; }
-    .tag { color: var(--ink); margin-right: 5px; }
-
-    a .n { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s ease; }
-    a:hover .n { background-size: 100% 1px; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .head, section { animation: in .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
-      @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    }
-
-    @media (max-width: 560px) {
-      body { font-size: 15px; --row: 24px; --ver: 40px; }
-      .page { padding: 48px 20px 72px; }
-      .head { margin-bottom: 28px; }
-      section { display: block; }
-      section + section { margin-top: 32px; }
-      h2 { margin-bottom: 8px; }
-      .links li + li, .rel + .rel { margin-top: 10px; }
-      .sep { display: none; }
-      .d { display: block; }
-      .notes { margin-top: 2px; }
-    }
-  </style>
+  <script src="/flip.js"></script>
 </head>
 <body>
-  <main class="page">
-    <header class="head" style="--i:0">
-      <h1>Klemen Ahmetovic</h1>
-      <span class="clock" title="Local time in London">London <time id="clock"></time></span>
+  <div class="page">
+    <header class="head">
+      <h1><a class="brand" href="/">Klemen Ahmetovic</a></h1>
+      <nav class="nav" aria-label="Main"><a href="/work-with-me/">Work with me</a><a href="/projects/">Projects</a></nav>
     </header>
+
+    <main class="sheet" id="main" tabindex="-1">
+
+    <div class="fr" id="fr" hidden>
+      <div>
+        <div class="card" role="region" aria-labelledby="fr-q">
+          <div class="card-head"><span id="fr-q">What brings you here?</span><span class="m"><span class="ob">Onboarding · </span>1 of 1</span></div>
+          <ul>
+            <li><a class="opt" href="/work-with-me/" data-key="1"><span class="k">1</span><span class="t"><span class="n">Work with me</span> <span class="d">consulting or a full-time role</span></span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a class="opt" href="/projects/" data-key="2"><span class="k">2</span><span class="t"><span class="n">What I’m building</span> <span class="d">projects and experiments</span></span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><button class="opt down" type="button" data-key="3" data-close><span class="k">3</span><span class="t"><span class="n">Just browsing</span> <span class="d">stay here, have a look around</span></span><span class="go" aria-hidden="true">↓</span></button></li>
+          </ul>
+          <div class="card-foot"><button type="button" class="skip" data-close>Skip<kbd>esc</kbd></button></div>
+        </div>
+      </div>
+    </div>
 
     <section style="--i:1" aria-labelledby="h-about">
       <h2 id="h-about">About</h2>
-      <p class="about">Product person in London, mostly in fintech. I like turning slow, complicated things into fast, simple ones.</p>
+      <p class="lede">Product leader, mostly in fintech so far. I like turning slow, complicated things into fast, simple ones.</p>
     </section>
 
-    <section style="--i:2" aria-labelledby="h-log">
-      <h2 id="h-log">Changelog</h2>
-      <ol>
-        <li class="rel next">
-          <span class="v">Next</span>
-          <div class="row"><span class="t"><span class="n">Side projects</span><span class="sep">,</span> <span class="d">in the evenings</span></span><span class="m">Ongoing</span></div>
-        </li>
-        <li class="rel now">
-          <span class="v">v3.0</span>
-          <div>
-            <div class="row"><span class="t"><span class="n">Allica Bank</span><span class="sep">,</span> <span class="d">Product Lead</span></span><span class="m">2024 – Present</span></div>
-            <ul class="notes">
-              <li><span class="tag">Changed</span>startups → a bank</li>
-              <li><span class="tag">Added</span>AI to the toolkit</li>
-            </ul>
-          </div>
-        </li>
-        <li class="rel">
-          <span class="v">v2.1</span>
-          <div>
-            <div class="row"><span class="t"><span class="n">Uniun</span><span class="sep">,</span> <span class="d">Product Manager</span></span><span class="m">2023 – 2024</span></div>
-            <ul class="notes">
-              <li><span class="tag">Added</span>enterprise software</li>
-            </ul>
-          </div>
-        </li>
-        <li class="rel">
-          <span class="v">v2.0</span>
-          <div>
-            <div class="row"><span class="t"><span class="n">Uncapped</span><span class="sep">,</span> <span class="d">Product Manager</span></span><span class="m">2021 – 2023</span></div>
-            <ul class="notes">
-              <li><span class="tag">Changed</span>operations → product</li>
-            </ul>
-          </div>
-        </li>
-        <li class="rel">
-          <span class="v">v1.0</span>
-          <div>
-            <div class="row"><span class="t"><span class="n">Gopuff</span><span class="sep">,</span> <span class="d">Launch &amp; Expansion</span></span><span class="m">2020 – 2021</span></div>
-            <ul class="notes">
-              <li><span class="tag">Changed</span>Ljubljana → London</li>
-            </ul>
-          </div>
-        </li>
-        <li class="rel">
-          <span class="v">v0.9</span>
-          <div>
-            <div class="row"><span class="t"><span class="n">University of Ljubljana</span><span class="sep">,</span> <span class="d">MSc Int’l Business</span></span><span class="m">2020</span></div>
-            <ul class="notes">
-              <li><span class="tag">Beta</span>Gamma Sigma, technically</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section style="--i:3" aria-labelledby="h-else">
-      <h2 id="h-else">Elsewhere</h2>
-      <ul class="links">
-        <li><a href="https://www.linkedin.com/in/klemenahmetovic" target="_blank" rel="noopener"><span class="n">LinkedIn</span><span class="sep">,</span> <span class="d">klemenahmetovic</span></a></li>
-        <li><a href="mailto:klemenahmetovic@gmail.com"><span class="n">Email</span><span class="sep">,</span> <span class="d">klemenahmetovic@gmail.com</span></a></li>
-        <li><a href="mailto:klemenahmetovic@gmail.com?subject=CV%20request"><span class="n">CV</span><span class="sep">,</span> <span class="d">on request</span></a></li>
+    <section style="--i:2" aria-labelledby="h-now">
+      <h2 id="h-now">Now</h2>
+      <ul class="list">
+        <li><a href="/work-with-me/"><span class="n">Work with me</span><span class="sep">,</span> <span class="d">consulting or a full-time role<span class="arrow" aria-hidden="true">→</span></span></a></li>
+        <li><a href="/projects/"><span class="n">Building</span><span class="sep">,</span> <span class="d">side projects in the evenings<span class="arrow" aria-hidden="true">→</span></span></a></li>
       </ul>
     </section>
-  </main>
 
+    <section style="--i:3" aria-labelledby="h-work">
+      <h2 id="h-work">Work</h2>
+      <ul class="list jobs">
+        <li>
+          <div class="row"><span class="t"><span class="n">Allica Bank</span><span class="sep">,</span> <span class="d">Product Lead</span></span><span class="m">2024 – Present</span></div>
+          <ul class="notes">
+            <li><span class="tag">Added</span>P&amp;L ownership</li>
+            <li><span class="tag">Added</span>AI to the toolkit</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row"><span class="t"><span class="n">Uniun</span><span class="sep">,</span> <span class="d">Product Manager</span></span><span class="m">2023 – 2024</span></div>
+          <ul class="notes"><li><span class="tag">Added</span>enterprise clients</li></ul>
+        </li>
+        <li>
+          <div class="row"><span class="t"><span class="n">Uncapped</span><span class="sep">,</span> <span class="d">Product Manager</span></span><span class="m">2021 – 2023</span></div>
+          <ul class="notes"><li><span class="tag">Changed</span>operations → product</li></ul>
+        </li>
+        <li>
+          <div class="row"><span class="t"><span class="n">Gopuff</span><span class="sep">,</span> <span class="d">Launch &amp; Expansion</span></span><span class="m">2020 – 2021</span></div>
+          <ul class="notes"><li><span class="tag">Changed</span>Ljubljana → London</li></ul>
+        </li>
+      </ul>
+    </section>
+
+    <section style="--i:4" aria-labelledby="h-edu">
+      <h2 id="h-edu">Education</h2>
+      <ul class="list">
+        <li><div class="row"><span class="t"><span class="n">University of Ljubljana</span><span class="sep">,</span> <span class="d">MSc International Business</span></span><span class="m">2020</span></div></li>
+      </ul>
+    </section>
+
+    <section style="--i:5" aria-labelledby="h-else">
+      <h2 id="h-else">Elsewhere</h2>
+      <ul class="list">
+        <li><a href="https://www.linkedin.com/in/klemenahmetovic" target="_blank" rel="noopener"><span class="n">LinkedIn</span><span class="sep">,</span> <span class="d">klemenahmetovic<span class="arrow up" aria-hidden="true">↗</span></span></a></li>
+        <li><a href="mailto:klemenahmetovic@gmail.com"><span class="n">Email</span><span class="sep">,</span> <span class="d">klemenahmetovic@gmail.com<span class="arrow up" aria-hidden="true">↗</span></span></a></li>
+        <li><a href="mailto:klemenahmetovic@gmail.com?subject=CV%20request"><span class="n">CV</span><span class="sep">,</span> <span class="d">on request<span class="arrow up" aria-hidden="true">↗</span></span></a></li>
+      </ul>
+    </section>
+    </main>
+
+    <footer class="foot">London <time id="clock" title="Local time in London"></time></footer>
+  </div>
+
+  <script src="/clock.js"></script>
   <script>
+    // First-run card: shown once per visit, never blocks the page. Only a
+    // "seen" flag is kept, in this tab's sessionStorage; nothing is sent anywhere.
     (function () {
-      var el = document.getElementById('clock');
-      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
-      function tick() { el.textContent = fmt.format(new Date()); }
-      tick(); setInterval(tick, 15000);
+      var fr = document.getElementById('fr');
+      var KEY = 'ka-onboarded';
+      function seen() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+      function markSeen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+      if (seen()) return;
+      fr.hidden = false;
+
+      var open = true;
+      function close() {
+        if (!open) return;
+        open = false;
+        markSeen();
+        var hadFocus = fr.contains(document.activeElement);
+        fr.classList.add('closed');
+        var done = function () { fr.hidden = true; };
+        fr.addEventListener('transitionend', function te(e) { if (e.target === fr) { fr.removeEventListener('transitionend', te); done(); } });
+        setTimeout(done, 600);
+        if (hadFocus) document.getElementById('main').focus({ preventScroll: true });
+      }
+      function go(a) { markSeen(); window.location.href = a.getAttribute('href'); }
+
+      Array.prototype.forEach.call(fr.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', close); });
+      Array.prototype.forEach.call(fr.querySelectorAll('a.opt'), function (a) { a.addEventListener('click', markSeen); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!open || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+        var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (e.key === 'Escape' || e.key === '3') { e.preventDefault(); close(); }
+        else if (e.key === '1' || e.key === '2') { e.preventDefault(); go(fr.querySelector('[data-key="' + e.key + '"]')); }
+      });
+      window.addEventListener('pageshow', function (e) { if (e.persisted && seen()) { open = false; fr.hidden = true; } });
     })();
   </script>
 </body>
